@@ -1,1 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F & A | 6 May</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b090a;
+      --surface: #141012;
+      --card: rgba(255, 245, 247, 0.04);
+      --border: rgba(244, 194, 203, 0.22);
+      --blush: #f4c2cb;
+      --blush-soft: #f9dce2;
+      --pearl: #faf6f7;
+      --muted: #b9a6aa;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(244, 194, 203, 0.14), transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(244, 194, 203, 0.1), transparent 45%),
+        var(--bg);
+      color: var(--pearl);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.12em;
+    }
+
+    /* شاشة الدخول */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(244, 194, 203, 0.15), transparent 52%),
+        #090708;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .seal {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(244, 194, 203, 0.14), rgba(20, 16, 18, 0.9));
+      box-shadow: 0 0 50px rgba(244, 194, 203, 0.18), inset 0 0 25px rgba(244, 194, 203, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .seal:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 70px rgba(244, 194, 203, 0.3);
+    }
+
+    .seal .mono {
+      font-size: 2.35rem;
+      color: var(--blush-soft);
+      line-height: 1;
+    }
+
+    .seal .sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+      letter-spacing: 0.25em;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 38px rgba(244, 194, 203, 0.16); }
+      50% { box-shadow: 0 0 62px rgba(244, 194, 203, 0.32); }
+    }
+
+    .intro-btn {
+      background: transparent;
+      color: var(--blush-soft);
+      border: 1px solid var(--border);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .intro-btn:hover {
+      background: var(--blush);
+      color: #160f12;
+    }
+
+    /* المحتوى الرئيسي */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 56px 24px 44px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(244, 194, 203, 0.08), rgba(20, 16, 18, 0.6));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      margin-bottom: 32px;
+    }
+
+    .date-pill {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--blush);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      background: rgba(244, 194, 203, 0.06);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 9vw, 5.4rem);
+      font-weight: 500;
+      color: var(--blush-soft);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero p.subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* العداد */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .counter-box {
+      padding: 18px 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(244, 194, 203, 0.16);
+      background: rgba(11, 9, 10, 0.6);
+    }
+
+    .counter-box .num {
+      display: block;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--blush-soft);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .counter-box .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* بطاقة الرسالة */
+    .letter-card {
+      padding: 40px 30px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(250, 246, 247, 0.06), rgba(20, 16, 18, 0.8));
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .letter-card h2 {
+      font-size: 1.5rem;
+      color: var(--blush);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .letter-card p {
+      font-size: 1.08rem;
+      color: var(--pearl);
+      max-width: 640px;
+      margin: 0 auto;
+      white-space: pre-line;
+    }
+
+    /* البطاقات التفاعلية */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 190px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      backface-visibility: hidden;
+    }
+
+    .flip-front {
+      background: var(--card);
+    }
+
+    .flip-front span {
+      color: var(--blush);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .flip-front strong {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--pearl);
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #2a1820, #161013);
+      color: var(--blush-soft);
+      transform: rotateY(180deg);
+      font-size: 0.96rem;
+    }
+
+    /* بطاقة VIP */
+    .vip-card {
+      border-radius: 26px;
+      border: 1px solid rgba(244, 194, 203, 0.35);
+      background: linear-gradient(135deg, #1b1216 0%, #2a1820 50%, #120d0f 100%);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-card .tag {
+      font-size: 0.78rem;
+      color: var(--blush);
+      letter-spacing: 0.25em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .vip-card h3 {
+      font-size: 1.8rem;
+      color: var(--blush-soft);
+      margin-bottom: 8px;
+    }
+
+    .vip-card p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .promise-btn {
+      background: linear-gradient(135deg, var(--blush), #e6a6b2);
+      color: #190f13;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 32px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .promise-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(244, 194, 203, 0.32);
+    }
+
+    .confirm-msg {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--blush-soft);
+      min-height: 24px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 720px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .counter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .letter-card {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- شاشة الدخول -->
+  <section id="intro">
+    <button class="seal" id="openBtn" aria-label="فتح الهدية">
+      <span class="mono serif">F & A</span>
+      <span class="sub serif">06 MAY</span>
+    </button>
+    <p style="color: #b9a6aa; font-size: 0.98rem;">المس الختم لفتح رسالتك</p>
+    <button class="intro-btn" id="openBtn2">6 مايو — بداية حكاية</button>
+  </section>
+
+  <!-- المحتوى -->
+  <main class="container">
+    <header class="hero">
+      <span class="date-pill">6 مايو • يوم ما يشبه غيره</span>
+      <h1 class="serif">F & A</h1>
+      <p class="subtitle">كل تفصيلة هنا مصممة عشان تذكرك إن وجودك هو أجمل شي صار بحياتي.</p>
+
+      <div class="counter-grid" aria-label="العداد المباشر">
+        <div class="counter-box">
+          <span class="num" id="days">0</span>
+          <span class="label">يوم</span>
+        </div>
+        <div class="counter-box">
+          <span class="num" id="hours">0</span>
+          <span class="label">ساعة</span>
+        </div>
+        <div class="counter-box">
+          <span class="num" id="minutes">0</span>
+          <span class="label">دقيقة</span>
+        </div>
+        <div class="counter-box">
+          <span class="num" id="seconds">0</span>
+          <span class="label">ثانية</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="letter-card">
+      <h2>من 6 مايو إلى كل العمر</h2>
+      <p>من أول لحظة عرفتك فيها، وتغيرت أشياء كثيرة بحياتي للأجمل.
+وجودك يضيف هدوء وفرح ما يشبه أي شي ثاني، وتفاصيلك الصغيرة هي اللي تخلي أيامي أحلى.
+هذي مجرد مساحة بسيطة تبقى لك ذكرى، وتذكرك قد إيش أنت شخص غالي ومميز عندي.</p>
+    </section>
+
+    <section class="cards-grid" aria-label="بطاقات تفاعلية">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>01</span>
+            <strong>اضغط هنا</strong>
+          </div>
+          <div class="flip-back">أول سبب يخليني أبتسم كل يوم هو وجودك في حياتي.</div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>02</span>
+            <strong>رسالة ثانية</strong>
+          </div>
+          <div class="flip-back">أجمل صدفة وألطف تاريخ بيظل عندي يوم 6 مايو.</div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <span>03</span>
+            <strong>وعد صغير</strong>
+          </div>
+          <div class="flip-back">أوعدك أبقى دايم أقدرك وأصنع لك ذكريات تشبه قلبك الحلو.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vip-card">
+      <span class="tag serif">EXCLUSIVE MEMORY PASS</span>
+      <h3 class="serif">F & A • 06 MAY</h3>
+      <p>بطاقة مفتوحة لأي طلعة أو عشاء أو مفاجأة تختارينها في الوقت اللي يناسبك.</p>
+      <button class="promise-btn" id="promiseBtn">تأكيد الوعد</button>
+      <div class="confirm-msg" id="confirmMsg"></div>
+    </section>
+
+    <footer>
+      صممت بكل حب — F & A
+    </footer>
+  </main>
+
+  <script>
+    // فتح شاشة الدخول
+    const intro = document.getElementById('intro');
+    function openGift() {
+      intro.classList.add('hide');
+    }
+    document.getElementById('openBtn').addEventListener('click', openGift);
+    document.getElementById('openBtn2').addEventListener('click', openGift);
+
+    // عدل سنة التعارف هنا إذا تبغى (مثال: 2025 أو 2026)
+    const startDate = new Date('2026-05-06T00:00:00');
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.floor((now - startDate) / 1000);
+      if (diff < 0) diff = 0;
+
+      const days = Math.floor(diff / 86400);
+      const hours = Math.floor((diff % 86400) / 3600);
+      const minutes = Math.floor((diff % 3600) / 60);
+      const seconds = diff % 60;
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // زر تأكيد الوعد
+    const promiseBtn = document.getElementById('promiseBtn');
+    const confirmMsg = document.getElementById('confirmMsg');
+    promiseBtn.addEventListener('click', () => {
+      confirmMsg.textContent = 'تم تثبيت الوعد — 6 مايو أجمل بداية';
+      promiseBtn.textContent = 'تم التأكيد';
+    });
+  </script>
+</body>
+</html>
 
